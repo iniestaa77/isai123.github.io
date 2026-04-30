@@ -1,0 +1,182 @@
+```html id="g4l8ry"
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow-x: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* CONTENEDOR */
+.container {
+  padding: 40px 20px;
+}
+
+/* GALERÍA */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.galeria img {
+  width: 100%;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  padding-top: 50px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 80%;
+  margin-top: 40px;
+}
+
+.cerrar {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* BOTONES */
+button {
+  background: white;
+  color: #ff4d6d;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+/* CORAZONES */
+.heart {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -10px; }
+.heart::after { left: -10px; }
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Hola, Camila ❤️</h1>
+
+  <p>
+    Cada momento contigo se vuelve especial ✨<br>
+    Aquí algunos recuerdos que amo:
+  </p>
+
+  <!-- GALERÍA -->
+  <div class="galeria">
+    <img src="foto1.jpg" onclick="abrir(this)">
+    <img src="foto2.jpg" onclick="abrir(this)">
+    <img src="foto3.jpg" onclick="abrir(this)">
+    <img src="foto4.jpg" onclick="abrir(this)">
+  </div>
+
+  <h2 style="margin-top:40px;">¿Quieres ser mi pareja? 💖</h2>
+
+  <button onclick="aceptar()">Sí 💕</button>
+  <button id="noBtn" onmouseover="moverNo()">No 😢</button>
+
+  <p id="respuesta"></p>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="cerrar()">
+  <span class="cerrar">&times;</span>
+  <img id="imgGrande">
+</div>
+
+<script>
+function aceptar() {
+  document.getElementById("respuesta").innerHTML =
+    "Sabía que dirías que sí 😍❤️";
+}
+
+// BOTÓN QUE HUYE
+function moverNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * window.innerWidth * 0.8 + "px";
+  btn.style.top = Math.random() * window.innerHeight * 0.8 + "px";
+}
+
+// GALERÍA
+function abrir(img) {
+  document.getElementById("modal").style.display = "block";
+  document.getElementById("imgGrande").src = img.src;
+}
+
+function cerrar() {
+  document.getElementById("modal").style.display = "none";
+}
+
+// CORAZONES
+function crearCorazones() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(crearCorazones, 300);
+</script>
+
+</body>
+</html>
+```
